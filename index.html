@@ -1201,6 +1201,84 @@
             color: var(--muted);
         }
 
+        /* DISCLAIMER & PREREQUISITES BAND */
+        .disclaimer-band {
+            border-top: 1.5px solid var(--dark);
+            background-color: var(--surface);
+            padding: 40px 48px;
+        }
+
+        .disclaimer-grid {
+            display: grid;
+            grid-template-columns: 4fr 8fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .disclaimer-header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .disclaimer-title {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--dark);
+        }
+
+        .disclaimer-sub {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .disclaimer-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .disclaimer-card {
+            background-color: var(--white);
+            border: 1.5px solid var(--dark);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .disclaimer-card-label {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--cyber);
+        }
+
+        .disclaimer-card-title {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+            color: var(--dark);
+        }
+
+        .disclaimer-card-desc {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .disclaimer-card-desc strong {
+            color: var(--dark);
+            font-weight: 700;
+        }
+
         /* FOOTER */
         .ending-bar {
             width: 100%;
@@ -1274,7 +1352,8 @@
         @media (max-width: 1024px) {
             .hero-section,
             .platform-panel.active,
-            .licensing-grid {
+            .licensing-grid,
+            .disclaimer-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -1318,6 +1397,7 @@
             .release-accordion-trigger,
             .archive-subbar,
             .v1-download-strip,
+            .disclaimer-band,
             .ending-inner {
                 padding-left: 20px;
                 padding-right: 20px;
@@ -1329,7 +1409,8 @@
 
             .platform-selector-grid,
             .platform-cards-col,
-            .steps-grid {
+            .steps-grid,
+            .disclaimer-cards {
                 grid-template-columns: 1fr;
             }
 
@@ -2027,6 +2108,37 @@
                         </a>
                         <div class="license-footnote">
                             Direct inquiry for commercial and company licensing.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DISCLAIMER & PREREQUISITES -->
+            <div id="disclaimer" class="disclaimer-band" role="note" aria-label="Usage Disclaimer and Prerequisites">
+                <div class="disclaimer-grid">
+                    <div class="disclaimer-header">
+                        <span class="section-index">DISCLAIMER // PREREQUISITES</span>
+                        <h3 class="disclaimer-title">Requirements Before Use</h3>
+                        <p class="disclaimer-sub">
+                            Please make sure the following software and account prerequisites are in place before installing and running Giraffe.
+                        </p>
+                    </div>
+
+                    <div class="disclaimer-cards">
+                        <div class="disclaimer-card">
+                            <span class="disclaimer-card-label">01 / SOFTWARE PREREQUISITE</span>
+                            <h4 class="disclaimer-card-title">pyRevit Required</h4>
+                            <p class="disclaimer-card-desc">
+                                You need to download and install <strong>pyRevit</strong> on your machine to enable and run Giraffe inside Autodesk Revit.
+                            </p>
+                        </div>
+
+                        <div class="disclaimer-card">
+                            <span class="disclaimer-card-label">02 / ACCOUNT PREREQUISITE</span>
+                            <h4 class="disclaimer-card-title">Google Pro Account Required</h4>
+                            <p class="disclaimer-card-desc">
+                                You need an active <strong>Google Pro</strong> account to connect and use Giraffe with Google Gemini via MCP.
+                            </p>
                         </div>
                     </div>
                 </div>
