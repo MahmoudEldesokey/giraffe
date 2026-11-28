@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giraffe V1.0 — Direct Gemini-to-CAD Execution via Model Context Protocol</title>
+    <title>Giraffe V2.0 — Direct Gemini-to-CAD Execution via Model Context Protocol</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -168,7 +168,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 32px;
+            gap: 28px;
         }
 
         .nav-link {
@@ -178,6 +178,7 @@
             text-transform: uppercase;
             color: var(--dark);
             transition: color 0.15s ease;
+            white-space: nowrap;
         }
 
         .nav-link:hover {
@@ -196,6 +197,7 @@
             background-color: var(--dark);
             color: var(--white);
             padding: 14px 22px;
+            white-space: nowrap;
             transition: background-color 0.15s ease;
         }
 
@@ -572,7 +574,7 @@
         }
 
         /* ==========================================================================
-           SECTION 02 // VIDEO DOCUMENTATION (RHINO | REVIT | 3DS MAX)
+           VIDEO PLAYER SHELL (SHARED BY V2.0 VIDEO & V1.0 ARCHIVE VIDEOS)
            ========================================================================== */
         .doc-tab-panel {
             display: none;
@@ -609,6 +611,20 @@
             background-color: var(--cyber);
             color: var(--white);
             padding: 6px 12px;
+        }
+
+        .video-track-pill-dark {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background-color: var(--surface);
+            color: var(--dark);
+            border: 1px solid var(--dark);
+            padding: 5px 12px;
         }
 
         .video-frame-shell {
@@ -652,6 +668,7 @@
             font-size: 14px;
             font-weight: 500;
             color: var(--muted);
+            max-width: 680px;
         }
 
         .video-actions-right {
@@ -673,13 +690,33 @@
             border: 1.5px solid var(--dark);
             background-color: var(--white);
             color: var(--dark);
-            transition: background-color 0.15s ease, color 0.15s ease;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
 
         .btn-small-switch:hover {
             background-color: var(--cyber);
             border-color: var(--cyber);
             color: var(--white);
+        }
+
+        .btn-small-cyber {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border: 1.5px solid var(--cyber);
+            background-color: var(--cyber);
+            color: var(--white);
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-small-cyber:hover {
+            background-color: var(--dark);
+            border-color: var(--dark);
         }
 
         /* Standby Overlay when video file isn't mounted yet */
@@ -792,102 +829,8 @@
             color: #999999;
         }
 
-        /* COMING SOON STAGE (DEPRECATED BUT KEPT FOR STRUCTURE) */
-        .coming-soon-stage {
-            padding: 96px 48px;
-            background-color: var(--surface);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-
-        .coming-soon-box {
-            max-width: 580px;
-            width: 100%;
-            background-color: var(--white);
-            border: 1.5px solid var(--dark);
-            padding: 56px 40px;
-        }
-
-        .coming-soon-pill {
-            display: inline-block;
-            background-color: var(--cyber);
-            color: var(--white);
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            padding: 6px 14px;
-            margin-bottom: 20px;
-        }
-
-        .coming-soon-title {
-            font-size: 36px;
-            font-weight: 900;
-            letter-spacing: -0.03em;
-            line-height: 1.1;
-            color: var(--dark);
-            margin-bottom: 12px;
-        }
-
-        .coming-soon-sub {
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--muted);
-            line-height: 1.6;
-        }
-
         /* ==========================================================================
-           SECTION 03 // SEPARATE SETUP & INSTALLATION GUIDE (8 STEPS)
-           ========================================================================== */
-        .guide-section-wrap {
-            padding: 48px;
-            background-color: var(--surface);
-        }
-
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .step-card {
-            background-color: var(--white);
-            border: 1.5px solid var(--dark);
-            padding: 28px 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 18px;
-            min-height: 170px;
-        }
-
-        .step-num-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--cyber);
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--hairline);
-        }
-
-        .step-card-title {
-            font-size: 17px;
-            font-weight: 800;
-            letter-spacing: -0.015em;
-            line-height: 1.35;
-            color: var(--dark);
-        }
-
-        /* ==========================================================================
-           SECTION 04 // LICENSING & DOWNLOAD
+           SECTION 03 // LICENSING & DOWNLOAD (V2.0)
            ========================================================================== */
         .licensing-grid {
             display: grid;
@@ -1007,6 +950,257 @@
             color: #999999;
         }
 
+        .license-archive-link {
+            display: inline-block;
+            margin-top: 8px;
+            color: var(--cyber);
+            font-weight: 800;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+
+        .license-archive-link:hover {
+            color: var(--dark);
+        }
+
+        /* ==========================================================================
+           SECTION 04 // RELEASES (V2.0 CURRENT + COLLAPSIBLE V1.0 ARCHIVE)
+           ========================================================================== */
+        .release-current-row {
+            padding: 28px 48px;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--dark);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .release-row-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .release-badges-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .release-tag-cyber {
+            display: inline-flex;
+            align-items: center;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background-color: var(--cyber);
+            color: var(--white);
+            padding: 5px 10px;
+        }
+
+        .release-tag-outline {
+            display: inline-flex;
+            align-items: center;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background-color: var(--surface);
+            color: var(--dark);
+            border: 1px solid var(--dark);
+            padding: 4px 10px;
+        }
+
+        .release-row-title {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--dark);
+        }
+
+        .release-row-meta {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .release-row-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* COLLAPSIBLE RELEASE ACCORDION (V1.0) */
+        .release-accordion-trigger {
+            width: 100%;
+            padding: 28px 48px;
+            background-color: var(--surface);
+            border-top: 1.5px solid var(--dark);
+            color: var(--dark);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            text-align: left;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .release-accordion-trigger:hover {
+            background-color: #EFEFEF;
+        }
+
+        .release-accordion-trigger[aria-expanded="true"] {
+            background-color: var(--dark);
+            color: var(--white);
+            border-bottom: 1.5px solid var(--dark);
+        }
+
+        .release-accordion-trigger[aria-expanded="true"] .release-row-title {
+            color: var(--white);
+        }
+
+        .release-accordion-trigger[aria-expanded="true"] .release-row-meta {
+            color: #CCCCCC;
+        }
+
+        .release-accordion-trigger[aria-expanded="true"] .release-tag-outline {
+            background-color: var(--cyber);
+            border-color: var(--cyber);
+            color: var(--white);
+        }
+
+        .release-toggle-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 20px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border: 1.5px solid var(--dark);
+            background-color: var(--white);
+            color: var(--dark);
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .release-accordion-trigger:hover .release-toggle-pill {
+            background-color: var(--cyber);
+            border-color: var(--cyber);
+            color: var(--white);
+        }
+
+        .release-accordion-trigger[aria-expanded="true"] .release-toggle-pill {
+            background-color: var(--cyber);
+            border-color: var(--cyber);
+            color: var(--white);
+        }
+
+        .release-accordion-body {
+            display: none;
+            background-color: var(--white);
+        }
+
+        .release-accordion-body.open {
+            display: block;
+        }
+
+        .archive-subbar {
+            padding: 20px 48px;
+            background-color: var(--surface);
+            border-top: 1px solid var(--dark);
+            border-bottom: 1px solid var(--dark);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .archive-subbar-first {
+            border-top: none;
+        }
+
+        /* 8-STEP SETUP & INSTALLATION GUIDE (INSIDE V1.0 RELEASE ARCHIVE) */
+        .guide-section-wrap {
+            padding: 48px;
+            background-color: var(--surface);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-card {
+            background-color: var(--white);
+            border: 1.5px solid var(--dark);
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 170px;
+        }
+
+        .step-num-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cyber);
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .step-card-title {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+            line-height: 1.35;
+            color: var(--dark);
+        }
+
+        /* V1.0 ARCHIVE DOWNLOAD STRIP */
+        .v1-download-strip {
+            padding: 36px 48px;
+            background-color: var(--white);
+            border-top: 1px solid var(--dark);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .v1-download-copy h4 {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .v1-download-copy p {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
         /* FOOTER */
         .ending-bar {
             width: 100%;
@@ -1090,6 +1284,10 @@
                 border-right: none;
                 border-bottom: 1px solid var(--dark);
             }
+
+            .nav-links {
+                gap: 18px;
+            }
         }
 
         @media (max-width: 768px) {
@@ -1114,9 +1312,12 @@
             .platform-cards-col,
             .single-video-container,
             .guide-section-wrap,
-            .coming-soon-stage,
             .license-edu-col,
             .license-commercial-col,
+            .release-current-row,
+            .release-accordion-trigger,
+            .archive-subbar,
+            .v1-download-strip,
             .ending-inner {
                 padding-left: 20px;
                 padding-right: 20px;
@@ -1148,7 +1349,7 @@
     <!-- TOP STRUCTURAL INDEX BAR -->
     <div class="top-index-bar">
         <div class="top-index-inner">
-            <div class="top-index-left">GIRAFFE // V1.0 RELEASE</div>
+            <div class="top-index-left">GIRAFFE // V2.0 RELEASE</div>
             <div class="top-index-center">MODEL CONTEXT PROTOCOL</div>
             <div class="top-index-right">RHINO / REVIT / 3DS MAX</div>
         </div>
@@ -1163,18 +1364,17 @@
                     <circle cx="73" cy="233" r="15" fill="#1A1A1A" />
                 </svg>
                 <span class="brand-wordmark">Giraffe</span>
-                <span class="brand-badge">V1.0</span>
+                <span class="brand-badge">V2.0</span>
             </a>
 
-            <nav class="nav-links">
+            <nav class="nav-links" aria-label="Primary Navigation">
                 <a href="#platforms" class="nav-link">01 Platforms</a>
-                <a href="#demos" class="nav-link">02 Setup Videos</a>
-                <a href="#guide" class="nav-link">03 Install Guide</a>
-                <a href="#licensing" class="nav-link">04 Licensing &amp; Download</a>
+                <a href="#releases" class="nav-link">02 Releases</a>
+                <a href="#licensing" class="nav-link">03 Licensing &amp; Download</a>
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLScXS50uiKBT1N8kgNN2C_0NKcAUOJKzf5XfKlEkRZsIKr1vkA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="nav-link">Support</a>
             </nav>
 
-            <a href="#licensing" class="nav-cta">Download V1.0</a>
+            <a href="#licensing" class="nav-cta">Download V2.0</a>
         </div>
     </header>
 
@@ -1187,7 +1387,7 @@
                 <div>
                     <div class="eyebrow-tag">
                         <span class="eyebrow-dot"></span>
-                        <span>VERSION 1.0 — INITIAL LAUNCH</span>
+                        <span>VERSION 2.0 — LATEST RELEASE</span>
                     </div>
 
                     <h1 class="hero-title">Giraffe.</h1>
@@ -1203,14 +1403,14 @@
                 </div>
 
                 <div class="hero-actions">
-                    <button type="button" onclick="downloadGiraffeZip()" class="btn-primary-cyber">
-                        DOWNLOAD GIRAFFE V1.0 (.ZIP) ↓
+                    <button type="button" onclick="downloadGiraffeZip('v2')" class="btn-primary-cyber">
+                        DOWNLOAD GIRAFFE V2.0 (.ZIP) ↓
                     </button>
-                    <a href="#demos" class="btn-outline-dark">
-                        SETUP &amp; INSTALL →
+                    <a href="#v2-video" class="btn-outline-dark">
+                        WATCH V2.0 VIDEO →
                     </a>
-                    <a href="#licensing" class="btn-outline-dark">
-                        COMMERCIAL INQUIRY →
+                    <a href="#releases" class="btn-outline-dark">
+                        RELEASES (V1.0) ↓
                     </a>
                 </div>
             </div>
@@ -1367,294 +1567,420 @@
             </div>
         </section>
 
-        <!-- SECTION 02 // VIDEO DOCUMENTATION (RHINO / REVIT / 3DS MAX) -->
-        <section id="demos" class="section-block">
+        <!-- SECTION 02 // RELEASES (V2.0 VIDEO + COLLAPSIBLE V1.0 ARCHIVE) -->
+        <section id="releases" class="section-block">
             <div class="section-header-bar">
                 <div class="section-header-left">
-                    <span class="section-index">02 / VIDEO DOCUMENTATION</span>
-                    <h2 class="section-title">Setup &amp; Installation Videos</h2>
+                    <span class="section-index">02 / RELEASES</span>
+                    <h2 class="section-title">Releases</h2>
                 </div>
-                <div class="section-subtitle-right">RHINO / REVIT / 3DS MAX</div>
+                <div class="section-subtitle-right">V2.0 CURRENT // V1.0 ARCHIVED</div>
             </div>
 
-            <!-- 3 CLEAN TABS: 01 SETUP & INSTALL RHINO | 02 SETUP & INSTALL REVIT | 03 SETUP & INSTALL 3DS MAX -->
-            <div class="platform-selector-grid" role="tablist" aria-label="Setup Video Tabs">
-                <button type="button" id="doctab-rhino" class="platform-btn active" onclick="switchDocTab('rhino')" role="tab" aria-selected="true">
-                    <span id="docidx-rhino" class="platform-btn-index">01 / ACTIVE</span>
-                    <span class="platform-btn-name">Setup &amp; Install Rhino</span>
-                    <span class="platform-btn-meta">Rhino 1 Video</span>
-                </button>
+            <!-- VERSION 2.0 SUB-HEADER & VIDEO -->
+            <div id="v2-video">
+                <div class="archive-subbar archive-subbar-first">
+                    <div class="section-header-left">
+                        <span class="section-index">VERSION 2.0 // LATEST RELEASE</span>
+                        <h3 class="section-title">Giraffe V2.0 — Setup &amp; Walkthrough Video</h3>
+                    </div>
+                    <div class="section-subtitle-right">V2.0 // DEDICATED RELEASE VIDEO</div>
+                </div>
 
-                <button type="button" id="doctab-revit" class="platform-btn" onclick="switchDocTab('revit')" role="tab" aria-selected="false">
-                    <span id="docidx-revit" class="platform-btn-index">02</span>
-                    <span class="platform-btn-name">Setup &amp; Install Revit</span>
-                    <span class="platform-btn-meta">Revit Video</span>
-                </button>
+            <div class="single-video-container">
+                <div class="video-meta-top">
+                    <span class="video-track-pill">VERSION 2.0 // SETUP &amp; OVERVIEW</span>
+                    <span class="video-track-pill-dark">RHINO / REVIT / 3DS MAX</span>
+                </div>
 
-                <button type="button" id="doctab-max" class="platform-btn" onclick="switchDocTab('max')" role="tab" aria-selected="false">
-                    <span id="docidx-max" class="platform-btn-index">03</span>
-                    <span class="platform-btn-name">Setup &amp; Install 3ds Max</span>
-                    <span class="platform-btn-meta">3ds Max Video</span>
-                </button>
+                <div class="video-frame-shell" id="v2-video-shell">
+                    <video id="v2-html5-video" controls playsinline preload="metadata" style="display: none;"></video>
+                    <iframe id="v2-youtube-iframe" title="Giraffe V2.0 Setup & Walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display: none;"></iframe>
+
+                    <div id="v2-standby-overlay" class="video-standby-overlay">
+                        <div class="standby-top">
+                            <span>GIRAFFE V2.0 // RELEASE VIDEO</span>
+                            <span>16:9 HD PLAYER</span>
+                        </div>
+
+                        <div class="standby-center">
+                            <div class="standby-eyebrow">READY FOR YOUR V2.0 VIDEO</div>
+                            <h3 class="standby-title">Giraffe V2.0 — Setup &amp; Release Walkthrough</h3>
+                            <p style="font-size: 14px; color: #CCCCCC; line-height: 1.6;">
+                                Place your video file named <strong>Giraffe_V2.mp4</strong> alongside <strong>index.html</strong>, or paste a YouTube / direct .mp4 link below (or update <strong>VIDEO_SOURCES.v2</strong> in the code) to load it.
+                            </p>
+                            <div class="standby-input-bar">
+                                <input
+                                    type="url"
+                                    id="v2-video-url-input"
+                                    class="standby-url-input"
+                                    placeholder="Paste YouTube URL or direct .mp4 link to preview..."
+                                />
+                                <button type="button" class="standby-load-btn" onclick="applyPreviewVideoUrl('v2')">
+                                    LOAD VIDEO →
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="standby-bottom">
+                            <span>DEFAULT FILE: ./Giraffe_V2.mp4</span>
+                            <span>16:9 FULL HD PLAYER</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-bottom-bar">
+                    <div class="video-title-lockup">
+                        <h3>Giraffe V2.0 — Installation &amp; Live Workflow</h3>
+                        <p>Dedicated Version 2.0 video covering setup, host connections, and direct Gemini MCP execution across Rhino, Revit, and 3ds Max.</p>
+                    </div>
+                    <div class="video-actions-right">
+                        <button type="button" onclick="downloadGiraffeZip('v2')" class="btn-small-cyber">
+                            DOWNLOAD V2.0 (.ZIP) ↓
+                        </button>
+                        <button type="button" onclick="openV1Release()" class="btn-small-switch">
+                            VIEW V1.0 ARCHIVE ↓
+                        </button>
+                    </div>
+                </div>
+            </div>
             </div>
 
-            <!-- TAB 01: SETUP & INSTALL RHINO -->
-            <div id="docpanel-rhino" class="doc-tab-panel active">
-                <div class="single-video-container">
-                    <div class="video-meta-top">
-                        <span class="video-track-pill">SETUP &amp; INSTALL // RHINO</span>
+            <!-- COLLAPSIBLE RELEASE ROW: VERSION 1.0 (COLLAPSED BY DEFAULT) -->
+            <button
+                type="button"
+                id="toggle-v1-release"
+                class="release-accordion-trigger"
+                onclick="toggleRelease('v1')"
+                aria-expanded="false"
+                aria-controls="v1-release-body"
+            >
+                <span class="release-row-info">
+                    <span class="release-badges-line">
+                        <span class="release-tag-outline">V1.0 — INITIAL LAUNCH</span>
+                        <span class="release-tag-outline">ARCHIVED RELEASE</span>
+                    </span>
+                    <span class="release-row-title">Giraffe Version 1.0</span>
+                    <span class="release-row-meta">
+                        3 Setup Videos (Rhino / Revit / 3ds Max) &middot; 8-Step Installation Guide &middot; Giraffe_V1.0.zip
+                    </span>
+                </span>
+
+                <span id="v1-toggle-label" class="release-toggle-pill">EXPAND V1.0 +</span>
+            </button>
+
+            <!-- COLLAPSED V1.0 CONTENT (PRESERVED INTACT) -->
+            <div id="v1-release-body" class="release-accordion-body">
+
+                <!-- V1.0 SUB-SECTION A: VIDEO DOCUMENTATION (RHINO / REVIT / 3DS MAX) -->
+                <div id="demos">
+                    <div class="archive-subbar archive-subbar-first">
+                        <div class="section-header-left">
+                            <span class="section-index">V1.0 / VIDEO DOCUMENTATION</span>
+                            <h3 class="section-title">Setup &amp; Installation Videos (V1.0)</h3>
+                        </div>
+                        <div class="section-subtitle-right">RHINO / REVIT / 3DS MAX</div>
                     </div>
 
-                    <div class="video-frame-shell" id="rhino-video-shell">
-                        <video id="rhino-html5-video" controls playsinline preload="metadata" style="display: none;"></video>
-                        <iframe id="rhino-youtube-iframe" title="Giraffe V1.0 Rhino Setup & Install" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display: none;"></iframe>
+                    <!-- 3 CLEAN TABS: 01 SETUP & INSTALL RHINO | 02 SETUP & INSTALL REVIT | 03 SETUP & INSTALL 3DS MAX -->
+                    <div class="platform-selector-grid" role="tablist" aria-label="V1.0 Setup Video Tabs">
+                        <button type="button" id="doctab-rhino" class="platform-btn active" onclick="switchDocTab('rhino')" role="tab" aria-selected="true">
+                            <span id="docidx-rhino" class="platform-btn-index">01 / ACTIVE</span>
+                            <span class="platform-btn-name">Setup &amp; Install Rhino</span>
+                            <span class="platform-btn-meta">Rhino 1 Video</span>
+                        </button>
 
-                        <div id="rhino-standby-overlay" class="video-standby-overlay">
-                            <div class="standby-top">
-                                <span>GIRAFFE V1.0 // RHINO SETUP VIDEO</span>
-                                <span>16:9 HD PLAYER</span>
+                        <button type="button" id="doctab-revit" class="platform-btn" onclick="switchDocTab('revit')" role="tab" aria-selected="false">
+                            <span id="docidx-revit" class="platform-btn-index">02</span>
+                            <span class="platform-btn-name">Setup &amp; Install Revit</span>
+                            <span class="platform-btn-meta">Revit Video</span>
+                        </button>
+
+                        <button type="button" id="doctab-max" class="platform-btn" onclick="switchDocTab('max')" role="tab" aria-selected="false">
+                            <span id="docidx-max" class="platform-btn-index">03</span>
+                            <span class="platform-btn-name">Setup &amp; Install 3ds Max</span>
+                            <span class="platform-btn-meta">3ds Max Video</span>
+                        </button>
+                    </div>
+
+                    <!-- TAB 01: SETUP & INSTALL RHINO -->
+                    <div id="docpanel-rhino" class="doc-tab-panel active">
+                        <div class="single-video-container">
+                            <div class="video-meta-top">
+                                <span class="video-track-pill">V1.0 SETUP &amp; INSTALL // RHINO</span>
                             </div>
 
-                            <div class="standby-center">
-                                <div class="standby-eyebrow">READY FOR YOUR VIDEO</div>
-                                <h3 class="standby-title">Rhino — Setup &amp; Installation Video</h3>
-                                <p style="font-size: 14px; color: #CCCCCC; line-height: 1.6;">
-                                    Place your video file named <strong>Rhino_1.mp4</strong> alongside <strong>index.html</strong>, or paste a YouTube / direct .mp4 link below (or in <strong>VIDEO_SOURCES.rhino</strong> inside the code) to load it.
-                                </p>
-                                <div class="standby-input-bar">
-                                    <input
-                                        type="url"
-                                        id="rhino-video-url-input"
-                                        class="standby-url-input"
-                                        placeholder="Paste YouTube URL or direct .mp4 link to preview..."
-                                    />
-                                    <button type="button" class="standby-load-btn" onclick="applyPreviewVideoUrl('rhino')">
-                                        LOAD VIDEO →
-                                    </button>
+                            <div class="video-frame-shell" id="rhino-video-shell">
+                                <video id="rhino-html5-video" controls playsinline preload="metadata" style="display: none;"></video>
+                                <iframe id="rhino-youtube-iframe" title="Giraffe V1.0 Rhino Setup & Install" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display: none;"></iframe>
+
+                                <div id="rhino-standby-overlay" class="video-standby-overlay">
+                                    <div class="standby-top">
+                                        <span>GIRAFFE V1.0 // RHINO SETUP VIDEO</span>
+                                        <span>16:9 HD PLAYER</span>
+                                    </div>
+
+                                    <div class="standby-center">
+                                        <div class="standby-eyebrow">READY FOR YOUR VIDEO</div>
+                                        <h3 class="standby-title">Rhino — Setup &amp; Installation Video</h3>
+                                        <p style="font-size: 14px; color: #CCCCCC; line-height: 1.6;">
+                                            Place your video file named <strong>Rhino_1.mp4</strong> alongside <strong>index.html</strong>, or paste a YouTube / direct .mp4 link below (or in <strong>VIDEO_SOURCES.rhino</strong> inside the code) to load it.
+                                        </p>
+                                        <div class="standby-input-bar">
+                                            <input
+                                                type="url"
+                                                id="rhino-video-url-input"
+                                                class="standby-url-input"
+                                                placeholder="Paste YouTube URL or direct .mp4 link to preview..."
+                                            />
+                                            <button type="button" class="standby-load-btn" onclick="applyPreviewVideoUrl('rhino')">
+                                                LOAD VIDEO →
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="standby-bottom">
+                                        <span>DEFAULT FILE: ./Rhino_1.mp4</span>
+                                        <span>16:9 FULL HD PLAYER</span>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="standby-bottom">
-                                <span>DEFAULT FILE: ./Rhino_1.mp4</span>
-                                <span>16:9 FULL HD PLAYER</span>
+                            <div class="video-bottom-bar">
+                                <div class="video-title-lockup">
+                                    <h3>Rhino — Complete Setup &amp; MCP Connection</h3>
+                                    <p>Full video walkthrough covering extraction, installer setup, Rhinoceros 8 plugin loading, and Gemini MCP connection.</p>
+                                </div>
+                                <div class="video-actions-right">
+                                    <a href="#guide" class="btn-small-switch">
+                                        VIEW 8-STEP WRITTEN GUIDE ↓
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="video-bottom-bar">
-                        <div class="video-title-lockup">
-                            <h3>Rhino — Complete Setup &amp; MCP Connection</h3>
-                            <p>Full video walkthrough covering extraction, installer setup, Rhinoceros 8 plugin loading, and Gemini MCP connection.</p>
-                        </div>
-                        <div class="video-actions-right">
-                            <a href="#guide" class="btn-small-switch">
-                                VIEW 8-STEP WRITTEN GUIDE ↓
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB 02: SETUP & INSTALL REVIT -->
-            <div id="docpanel-revit" class="doc-tab-panel">
-                <div class="single-video-container">
-                    <div class="video-meta-top">
-                        <span class="video-track-pill">SETUP &amp; INSTALL // REVIT</span>
-                    </div>
-
-                    <div class="video-frame-shell" id="revit-video-shell">
-                        <video id="revit-html5-video" controls playsinline preload="metadata" style="display: none;"></video>
-                        <iframe id="revit-youtube-iframe" title="Giraffe V1.0 Revit Setup & Install" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display: none;"></iframe>
-
-                        <div id="revit-standby-overlay" class="video-standby-overlay">
-                            <div class="standby-top">
-                                <span>GIRAFFE V1.0 // REVIT SETUP VIDEO</span>
-                                <span>16:9 HD PLAYER</span>
+                    <!-- TAB 02: SETUP & INSTALL REVIT -->
+                    <div id="docpanel-revit" class="doc-tab-panel">
+                        <div class="single-video-container">
+                            <div class="video-meta-top">
+                                <span class="video-track-pill">V1.0 SETUP &amp; INSTALL // REVIT</span>
                             </div>
 
-                            <div class="standby-center">
-                                <div class="standby-eyebrow">READY FOR YOUR VIDEO</div>
-                                <h3 class="standby-title">Revit — Setup &amp; Installation Video</h3>
-                                <p style="font-size: 14px; color: #CCCCCC; line-height: 1.6;">
-                                    Place your video file named <strong>Revit_1.mp4</strong> alongside <strong>index.html</strong>, or paste a YouTube / direct .mp4 link below (or in <strong>VIDEO_SOURCES.revit</strong> inside the code) to load it.
-                                </p>
-                                <div class="standby-input-bar">
-                                    <input
-                                        type="url"
-                                        id="revit-video-url-input"
-                                        class="standby-url-input"
-                                        placeholder="Paste YouTube URL or direct .mp4 link to preview..."
-                                    />
-                                    <button type="button" class="standby-load-btn" onclick="applyPreviewVideoUrl('revit')">
-                                        LOAD VIDEO →
-                                    </button>
+                            <div class="video-frame-shell" id="revit-video-shell">
+                                <video id="revit-html5-video" controls playsinline preload="metadata" style="display: none;"></video>
+                                <iframe id="revit-youtube-iframe" title="Giraffe V1.0 Revit Setup & Install" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display: none;"></iframe>
+
+                                <div id="revit-standby-overlay" class="video-standby-overlay">
+                                    <div class="standby-top">
+                                        <span>GIRAFFE V1.0 // REVIT SETUP VIDEO</span>
+                                        <span>16:9 HD PLAYER</span>
+                                    </div>
+
+                                    <div class="standby-center">
+                                        <div class="standby-eyebrow">READY FOR YOUR VIDEO</div>
+                                        <h3 class="standby-title">Revit — Setup &amp; Installation Video</h3>
+                                        <p style="font-size: 14px; color: #CCCCCC; line-height: 1.6;">
+                                            Place your video file named <strong>Revit_1.mp4</strong> alongside <strong>index.html</strong>, or paste a YouTube / direct .mp4 link below (or in <strong>VIDEO_SOURCES.revit</strong> inside the code) to load it.
+                                        </p>
+                                        <div class="standby-input-bar">
+                                            <input
+                                                type="url"
+                                                id="revit-video-url-input"
+                                                class="standby-url-input"
+                                                placeholder="Paste YouTube URL or direct .mp4 link to preview..."
+                                            />
+                                            <button type="button" class="standby-load-btn" onclick="applyPreviewVideoUrl('revit')">
+                                                LOAD VIDEO →
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="standby-bottom">
+                                        <span>DEFAULT FILE: ./Revit_1.mp4</span>
+                                        <span>16:9 FULL HD PLAYER</span>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="standby-bottom">
-                                <span>DEFAULT FILE: ./Revit_1.mp4</span>
-                                <span>16:9 FULL HD PLAYER</span>
+                            <div class="video-bottom-bar">
+                                <div class="video-title-lockup">
+                                    <h3>Revit — Complete Setup &amp; MCP Connection</h3>
+                                    <p>Full video walkthrough covering extraction, installer setup, Autodesk Revit plugin loading, and Gemini MCP connection.</p>
+                                </div>
+                                <div class="video-actions-right">
+                                    <a href="#guide" class="btn-small-switch">
+                                        VIEW 8-STEP WRITTEN GUIDE ↓
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="video-bottom-bar">
-                        <div class="video-title-lockup">
-                            <h3>Revit — Complete Setup &amp; MCP Connection</h3>
-                            <p>Full video walkthrough covering extraction, installer setup, Autodesk Revit plugin loading, and Gemini MCP connection.</p>
-                        </div>
-                        <div class="video-actions-right">
-                            <a href="#guide" class="btn-small-switch">
-                                VIEW 8-STEP WRITTEN GUIDE ↓
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB 03: SETUP & INSTALL 3DS MAX -->
-            <div id="docpanel-max" class="doc-tab-panel">
-                <div class="single-video-container">
-                    <div class="video-meta-top">
-                        <span class="video-track-pill">SETUP &amp; INSTALL // 3DS MAX</span>
-                    </div>
-
-                    <div class="video-frame-shell" id="max-video-shell">
-                        <video id="max-html5-video" controls playsinline preload="metadata" style="display: none;"></video>
-                        <iframe id="max-youtube-iframe" title="Giraffe V1.0 3ds Max Setup & Install" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display: none;"></iframe>
-
-                        <div id="max-standby-overlay" class="video-standby-overlay">
-                            <div class="standby-top">
-                                <span>GIRAFFE V1.0 // 3DS MAX SETUP VIDEO</span>
-                                <span>16:9 HD PLAYER</span>
+                    <!-- TAB 03: SETUP & INSTALL 3DS MAX -->
+                    <div id="docpanel-max" class="doc-tab-panel">
+                        <div class="single-video-container">
+                            <div class="video-meta-top">
+                                <span class="video-track-pill">V1.0 SETUP &amp; INSTALL // 3DS MAX</span>
                             </div>
 
-                            <div class="standby-center">
-                                <div class="standby-eyebrow">READY FOR YOUR VIDEO</div>
-                                <h3 class="standby-title">3ds Max — Setup &amp; Installation Video</h3>
-                                <p style="font-size: 14px; color: #CCCCCC; line-height: 1.6;">
-                                    Place your video file named <strong>3Dsmax_1.mp4</strong> alongside <strong>index.html</strong>, or paste a YouTube / direct .mp4 link below (or in <strong>VIDEO_SOURCES.max</strong> inside the code) to load it.
-                                </p>
-                                <div class="standby-input-bar">
-                                    <input
-                                        type="url"
-                                        id="max-video-url-input"
-                                        class="standby-url-input"
-                                        placeholder="Paste YouTube URL or direct .mp4 link to preview..."
-                                    />
-                                    <button type="button" class="standby-load-btn" onclick="applyPreviewVideoUrl('max')">
-                                        LOAD VIDEO →
-                                    </button>
+                            <div class="video-frame-shell" id="max-video-shell">
+                                <video id="max-html5-video" controls playsinline preload="metadata" style="display: none;"></video>
+                                <iframe id="max-youtube-iframe" title="Giraffe V1.0 3ds Max Setup & Install" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display: none;"></iframe>
+
+                                <div id="max-standby-overlay" class="video-standby-overlay">
+                                    <div class="standby-top">
+                                        <span>GIRAFFE V1.0 // 3DS MAX SETUP VIDEO</span>
+                                        <span>16:9 HD PLAYER</span>
+                                    </div>
+
+                                    <div class="standby-center">
+                                        <div class="standby-eyebrow">READY FOR YOUR VIDEO</div>
+                                        <h3 class="standby-title">3ds Max — Setup &amp; Installation Video</h3>
+                                        <p style="font-size: 14px; color: #CCCCCC; line-height: 1.6;">
+                                            Place your video file named <strong>3Dsmax_1.mp4</strong> alongside <strong>index.html</strong>, or paste a YouTube / direct .mp4 link below (or in <strong>VIDEO_SOURCES.max</strong> inside the code) to load it.
+                                        </p>
+                                        <div class="standby-input-bar">
+                                            <input
+                                                type="url"
+                                                id="max-video-url-input"
+                                                class="standby-url-input"
+                                                placeholder="Paste YouTube URL or direct .mp4 link to preview..."
+                                            />
+                                            <button type="button" class="standby-load-btn" onclick="applyPreviewVideoUrl('max')">
+                                                LOAD VIDEO →
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="standby-bottom">
+                                        <span>DEFAULT FILE: ./3Dsmax_1.mp4</span>
+                                        <span>16:9 FULL HD PLAYER</span>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="standby-bottom">
-                                <span>DEFAULT FILE: ./3Dsmax_1.mp4</span>
-                                <span>16:9 FULL HD PLAYER</span>
+                            <div class="video-bottom-bar">
+                                <div class="video-title-lockup">
+                                    <h3>3ds Max — Complete Setup &amp; MCP Connection</h3>
+                                    <p>Full video walkthrough covering extraction, installer setup, Autodesk 3ds Max plugin loading, and Gemini MCP connection.</p>
+                                </div>
+                                <div class="video-actions-right">
+                                    <a href="#guide" class="btn-small-switch">
+                                        VIEW 8-STEP WRITTEN GUIDE ↓
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="video-bottom-bar">
-                        <div class="video-title-lockup">
-                            <h3>3ds Max — Complete Setup &amp; MCP Connection</h3>
-                            <p>Full video walkthrough covering extraction, installer setup, Autodesk 3ds Max plugin loading, and Gemini MCP connection.</p>
+                <!-- V1.0 SUB-SECTION B: SETUP & INSTALLATION GUIDE (8 STEPS) -->
+                <div id="guide">
+                    <div class="archive-subbar">
+                        <div class="section-header-left">
+                            <span class="section-index">V1.0 / INSTALLATION WALKTHROUGH</span>
+                            <h3 class="section-title">Setup &amp; Installation Guide (V1.0)</h3>
                         </div>
-                        <div class="video-actions-right">
-                            <a href="#guide" class="btn-small-switch">
-                                VIEW 8-STEP WRITTEN GUIDE ↓
-                            </a>
+                        <div class="section-subtitle-right">8-STEP CONFIGURATION SEQUENCE</div>
+                    </div>
+
+                    <div class="guide-section-wrap">
+                        <div class="steps-grid">
+                            <div class="step-card">
+                                <div class="step-num-badge">
+                                    <span>STEP 01</span>
+                                    <span>ARCHIVE</span>
+                                </div>
+                                <h4 class="step-card-title">Extracting the Giraffe Plugin Files</h4>
+                            </div>
+
+                            <div class="step-card">
+                                <div class="step-num-badge">
+                                    <span>STEP 02</span>
+                                    <span>INSTALLER</span>
+                                </div>
+                                <h4 class="step-card-title">Running the Setup Installer</h4>
+                            </div>
+
+                            <div class="step-card">
+                                <div class="step-num-badge">
+                                    <span>STEP 03</span>
+                                    <span>VERIFICATION</span>
+                                </div>
+                                <h4 class="step-card-title">Bypassing Windows SmartScreen (Run Anyway)</h4>
+                            </div>
+
+                            <div class="step-card">
+                                <div class="step-num-badge">
+                                    <span>STEP 04</span>
+                                    <span>WIZARD</span>
+                                </div>
+                                <h4 class="step-card-title">Completing the Setup Wizard</h4>
+                            </div>
+
+                            <div class="step-card">
+                                <div class="step-num-badge">
+                                    <span>STEP 05</span>
+                                    <span>HOST INIT</span>
+                                </div>
+                                <h4 class="step-card-title">Launching Rhinoceros 8 or Autodesk Revit</h4>
+                            </div>
+
+                            <div class="step-card">
+                                <div class="step-num-badge">
+                                    <span>STEP 06</span>
+                                    <span>PLUGIN LOAD</span>
+                                </div>
+                                <h4 class="step-card-title">Loading the Plugin into Rhino or Revit</h4>
+                            </div>
+
+                            <div class="step-card">
+                                <div class="step-num-badge">
+                                    <span>STEP 07</span>
+                                    <span>CLOUDFLARE MCP</span>
+                                </div>
+                                <h4 class="step-card-title">Copying the Cloudflare MCP URL</h4>
+                            </div>
+
+                            <div class="step-card">
+                                <div class="step-num-badge">
+                                    <span>STEP 08</span>
+                                    <span>GEMINI LINK</span>
+                                </div>
+                                <h4 class="step-card-title">Connecting the MCP Server in Gemini Settings</h4>
+                            </div>
                         </div>
                     </div>
                 </div>
+
+                <!-- V1.0 SUB-SECTION C: ARCHIVED V1.0 DOWNLOAD -->
+                <div class="v1-download-strip">
+                    <div class="v1-download-copy">
+                        <span class="platform-badge" style="margin-bottom: 6px;">ARCHIVED PACKAGE // VERSION 1.0</span>
+                        <h4>Download Giraffe V1.0 Archive</h4>
+                        <p>Direct archive download (<strong>Giraffe_V1.0.zip</strong>) for educational and non-commercial usage across Rhino, Revit, and 3ds Max.</p>
+                    </div>
+
+                    <div class="release-row-actions">
+                        <button type="button" onclick="downloadGiraffeZip('v1')" class="btn-outline-dark">
+                            DOWNLOAD GIRAFFE V1.0 (.ZIP) ↓
+                        </button>
+                        <button type="button" onclick="toggleRelease('v1')" class="btn-small-switch">
+                            COLLAPSE V1.0 −
+                        </button>
+                    </div>
+                </div>
+
             </div>
         </section>
 
-        <!-- SECTION 03 // SEPARATE SETUP & INSTALLATION GUIDE (8 STEPS) -->
-        <section id="guide" class="section-block">
-            <div class="section-header-bar">
-                <div class="section-header-left">
-                    <span class="section-index">03 / INSTALLATION WALKTHROUGH</span>
-                    <h2 class="section-title">Setup &amp; Installation Guide</h2>
-                </div>
-                <div class="section-subtitle-right">8-STEP CONFIGURATION SEQUENCE</div>
-            </div>
-
-            <div class="guide-section-wrap">
-                <div class="steps-grid">
-                    <div class="step-card">
-                        <div class="step-num-badge">
-                            <span>STEP 01</span>
-                            <span>ARCHIVE</span>
-                        </div>
-                        <h4 class="step-card-title">Extracting the Giraffe Plugin Files</h4>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-num-badge">
-                            <span>STEP 02</span>
-                            <span>INSTALLER</span>
-                        </div>
-                        <h4 class="step-card-title">Running the Setup Installer</h4>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-num-badge">
-                            <span>STEP 03</span>
-                            <span>VERIFICATION</span>
-                        </div>
-                        <h4 class="step-card-title">Bypassing Windows SmartScreen (Run Anyway)</h4>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-num-badge">
-                            <span>STEP 04</span>
-                            <span>WIZARD</span>
-                        </div>
-                        <h4 class="step-card-title">Completing the Setup Wizard</h4>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-num-badge">
-                            <span>STEP 05</span>
-                            <span>HOST INIT</span>
-                        </div>
-                        <h4 class="step-card-title">Launching Rhinoceros 8 or Autodesk Revit</h4>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-num-badge">
-                            <span>STEP 06</span>
-                            <span>PLUGIN LOAD</span>
-                        </div>
-                        <h4 class="step-card-title">Loading the Plugin into Rhino or Revit</h4>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-num-badge">
-                            <span>STEP 07</span>
-                            <span>CLOUDFLARE MCP</span>
-                        </div>
-                        <h4 class="step-card-title">Copying the Cloudflare MCP URL</h4>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-num-badge">
-                            <span>STEP 08</span>
-                            <span>GEMINI LINK</span>
-                        </div>
-                        <h4 class="step-card-title">Connecting the MCP Server in Gemini Settings</h4>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 04 // LICENSING & DOWNLOAD -->
+        <!-- SECTION 03 // LICENSING & DOWNLOAD (V2.0) -->
         <section id="licensing" class="section-block" style="border-bottom: none;">
             <div class="section-header-bar">
                 <div class="section-header-left">
-                    <span class="section-index">04 / ACCESS &amp; PACKAGE</span>
-                    <h2 class="section-title">Licensing &amp; Download</h2>
+                    <span class="section-index">03 / ACCESS &amp; PACKAGE</span>
+                    <h2 class="section-title">Licensing &amp; Download — V2.0</h2>
                 </div>
                 <div class="section-subtitle-right">PACKAGE FORMAT: .ZIP</div>
             </div>
@@ -1663,19 +1989,24 @@
                 <!-- Educational -->
                 <div class="license-edu-col">
                     <div>
-                        <span class="tier-pill">FREE — NON-COMMERCIAL</span>
+                        <span class="tier-pill">FREE — NON-COMMERCIAL // V2.0</span>
                         <h3 class="license-title">Educational &amp; Non-Commercial Usage</h3>
                         <p class="license-desc">
-                            Giraffe V1.0 is completely free for students, academic researchers, educational purposes, and non-commercial personal usage.
+                            Giraffe V2.0 is completely free for students, academic researchers, educational purposes, and non-commercial personal usage.
                         </p>
                     </div>
 
                     <div>
-                        <button type="button" onclick="downloadGiraffeZip()" class="btn-full-dark">
-                            DOWNLOAD GIRAFFE V1.0 (.ZIP) ↓
+                        <button type="button" onclick="downloadGiraffeZip('v2')" class="btn-full-dark">
+                            DOWNLOAD GIRAFFE V2.0 (.ZIP) ↓
                         </button>
                         <div class="license-footnote">
-                            Direct archive download (.ZIP) for Rhino, Revit, and 3ds Max.
+                            Direct V2.0 archive download (<strong>Giraffe_V2.0.zip</strong>) for Rhino, Revit, and 3ds Max.
+                            <div>
+                                <button type="button" onclick="openV1Release()" class="license-archive-link">
+                                    Need Version 1.0? Expand V1.0 in Releases ↑
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1701,7 +2032,6 @@
                 </div>
             </div>
         </section>
-
     </main>
 
     <!-- FOOTER -->
@@ -1713,13 +2043,13 @@
                     <path fill="#FFFFFF" d="M 42 54 H 58 C 64 54 67 57 70 61 C 74 65 81 62 81 56 C 81 52 78 48 73 43 C 67 39 67 30 74 25 C 81 20 91 25 91 34 C 91 39 94 44 98 48 C 103 52 109 49 109 43 C 109 39 104 35 104 28 C 104 20 112 15 120 18 C 127 21 129 30 126 36 C 124 41 128 46 134 46 H 158 C 167 46 172 51 172 60 V 72 C 172 79 176 83 183 83 H 207 C 215 83 220 88 220 95 V 100 C 220 105 224 109 229 109 H 235 C 242 109 246 114 246 121 V 136 C 246 149 235 159 222 159 C 214 159 209 155 205 151 C 201 148 197 147 190 147 H 116 C 107 147 103 151 103 160 V 197 C 103 206 107 210 116 210 H 194 C 201 210 205 206 205 199 V 188 H 165 C 159 188 155 190 150 194 C 146 197 141 198 136 198 C 126 198 118 190 118 180 C 118 170 126 162 136 162 C 141 162 146 164 150 167 C 155 171 159 173 165 173 H 234 C 242 173 246 177 246 185 V 218 C 246 239 231 248 210 248 H 118 C 102 248 93 241 89 229 C 86 220 79 214 69 213 C 58 211 53 203 53 190 V 84 C 53 77 48 73 41 73 H 42 C 34 73 29 68 29 61 V 63 C 29 57 34 54 42 54 Z"/>
                     <circle cx="73" cy="233" r="15" fill="#FFFFFF" />
                 </svg>
-                <span>GIRAFFE V1.0 — GEMINI VIA MCP</span>
+                <span>GIRAFFE V2.0 — GEMINI VIA MCP</span>
             </div>
 
             <div class="ending-links">
-                <a href="#demos">Setup Videos</a>
-                <a href="#guide">Install Guide</a>
-                <button type="button" onclick="downloadGiraffeZip()">Download (.ZIP)</button>
+                <a href="#releases">Releases</a>
+                <a href="#v2-video">V2.0 Video</a>
+                <button type="button" onclick="downloadGiraffeZip('v2')">Download V2.0 (.ZIP)</button>
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLScXS50uiKBT1N8kgNN2C_0NKcAUOJKzf5XfKlEkRZsIKr1vkA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Support Form</a>
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfZGZn1GQO8vPSk4PA_U2UPHw0xe097qCyr-kLCD7ssA7Q4rw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Contact Creator</a>
             </div>
@@ -1728,24 +2058,41 @@
 
     <script>
         /* ==========================================================================
-           ★ VIDEO CONFIGURATION ★
+           ★ RELEASE DOWNLOADS & VIDEO CONFIGURATION ★
            --------------------------------------------------------------------------
-           Place `Rhino_1.mp4`, `Revit_1.mp4`, and `3Dsmax_1.mp4` in the same folder 
-           as `index.html`, or replace with your YouTube / direct .mp4 URLs below:
+           Place `Giraffe_V2.0.zip`, `Giraffe_V1.0.zip`, `Giraffe_V2.mp4`,
+           `Rhino_1.mp4`, `Revit_1.mp4`, and `3Dsmax_1.mp4` in the same folder
+           as `index.html`, or replace with your GitHub Release / YouTube URLs below:
            ========================================================================== */
+        var RELEASE_DOWNLOADS = {
+            v2: {
+                url: "Giraffe_V2.0.zip",
+                filename: "Giraffe_V2.0.zip"
+            },
+            v1: {
+                url: "Giraffe_V1.0.zip",
+                filename: "Giraffe_V1.0.zip"
+            }
+        };
+
         var VIDEO_SOURCES = {
+            v2: "Giraffe_V2.mp4",
             rhino: "Rhino_1.mp4",
             revit: "Revit_1.mp4",
             max: "3Dsmax_1.mp4"
         };
 
         /* ==========================================================================
-           00. DIRECT ARCHIVE DOWNLOAD HANDLER
+           00. DIRECT ARCHIVE DOWNLOAD HANDLER (V2.0 / V1.0)
            ========================================================================== */
-        function downloadGiraffeZip() {
+        function downloadGiraffeZip(version) {
+            var key = version === 'v1' ? 'v1' : 'v2';
+            var pkg = RELEASE_DOWNLOADS[key];
+            if (!pkg) return;
+
             var link = document.createElement('a');
-            link.href = 'Giraffe_V1.0.zip';
-            link.setAttribute('download', 'Giraffe_V1.0.zip');
+            link.href = pkg.url;
+            link.setAttribute('download', pkg.filename);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -1779,7 +2126,49 @@
         }
 
         /* ==========================================================================
-           02. SETUP VIDEO TABS SWITCHER
+           02. COLLAPSIBLE RELEASE ARCHIVE HANDLER (V1.0)
+           ========================================================================== */
+        function toggleRelease(version, forceOpen) {
+            var trigger = document.getElementById('toggle-' + version + '-release');
+            var body = document.getElementById(version + '-release-body');
+            var label = document.getElementById(version + '-toggle-label');
+            if (!trigger || !body || !label) return;
+
+            var isCurrentlyOpen = body.classList.contains('open');
+            var nextOpen = typeof forceOpen === 'boolean' ? forceOpen : !isCurrentlyOpen;
+
+            if (nextOpen) {
+                body.classList.add('open');
+                trigger.setAttribute('aria-expanded', 'true');
+                label.textContent = 'COLLAPSE V1.0 −';
+            } else {
+                body.classList.remove('open');
+                trigger.setAttribute('aria-expanded', 'false');
+                label.textContent = 'EXPAND V1.0 +';
+                pauseArchiveVideos();
+            }
+        }
+
+        function openV1Release() {
+            toggleRelease('v1', true);
+            var target = document.getElementById('toggle-v1-release');
+            if (target && target.scrollIntoView) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function pauseArchiveVideos() {
+            var prefixes = ['rhino', 'revit', 'max'];
+            for (var i = 0; i < prefixes.length; i++) {
+                var videoEl = document.getElementById(prefixes[i] + '-html5-video');
+                if (videoEl && !videoEl.paused) {
+                    videoEl.pause();
+                }
+            }
+        }
+
+        /* ==========================================================================
+           03. V1.0 SETUP VIDEO TABS SWITCHER
            (01 Setup & Install Rhino | 02 Setup & Install Revit | 03 Setup & Install 3ds Max)
            ========================================================================== */
         function switchDocTab(selected) {
@@ -1791,6 +2180,7 @@
                 var btn = document.getElementById('doctab-' + key);
                 var panel = document.getElementById('docpanel-' + key);
                 var idx = document.getElementById('docidx-' + key);
+                var videoEl = document.getElementById(key + '-html5-video');
 
                 if (key === selected) {
                     btn.classList.add('active');
@@ -1802,12 +2192,15 @@
                     btn.setAttribute('aria-selected', 'false');
                     panel.classList.remove('active');
                     idx.textContent = numbers[key];
+                    if (videoEl && !videoEl.paused) {
+                        videoEl.pause();
+                    }
                 }
             }
         }
 
         /* ==========================================================================
-           03. VIDEO EMBED ENGINE (LOCAL MP4 / DIRECT URL / YOUTUBE)
+           04. VIDEO EMBED ENGINE (LOCAL MP4 / DIRECT URL / YOUTUBE)
            ========================================================================== */
         function mountSetupVideo(prefix, rawSource) {
             var src = (rawSource || '').trim();
@@ -1865,6 +2258,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', function() {
+            mountSetupVideo('v2', VIDEO_SOURCES.v2);
             mountSetupVideo('rhino', VIDEO_SOURCES.rhino);
             mountSetupVideo('revit', VIDEO_SOURCES.revit);
             mountSetupVideo('max', VIDEO_SOURCES.max);
